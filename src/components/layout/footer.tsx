@@ -30,13 +30,16 @@ export function Footer() {
             <div>
               <Text as="p" className={detailHeadingClass}>Business enquiries</Text>
               <address aria-label="Contact Nency" className="space-y-1 text-[clamp(.95rem,1.7vw,1.15rem)] not-italic [overflow-wrap:anywhere]">
-                <p>{profile.email}</p>
-                <p>{profile.phone}</p>
+                <p><a className="hover:text-primary hover:underline" href={`mailto:${profile.email}`}>{profile.email}</a></p>
+                <p><a className="hover:text-primary hover:underline" href={profile.phoneHref}>{profile.phone}</a></p>
               </address>
             </div>
             <div>
-              <Text as="p" className={detailHeadingClass}>LinkedIn</Text>
-              <Text as="p" className="text-[clamp(.95rem,1.7vw,1.15rem)] [overflow-wrap:anywhere]">{new URL(profile.linkedin).pathname.split("/").filter(Boolean).at(-1)}</Text>
+              <Text as="p" className={detailHeadingClass}>Profiles</Text>
+              <div className="flex flex-wrap gap-x-4 gap-y-1 text-[clamp(.95rem,1.7vw,1.15rem)]">
+                <a className="hover:text-primary hover:underline" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+                <a className="hover:text-primary hover:underline" href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
+              </div>
             </div>
           </div>
         </div>
@@ -50,11 +53,10 @@ export function Footer() {
             <Text as="p" className="text-sm text-muted-foreground">© {new Date().getUTCFullYear()} {profile.name}</Text>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <Text as="p" className="hidden text-xs font-medium text-muted-foreground group-data-[footer-ready]/footer:block sm:text-sm">Move across the letters or tap to play.</Text>
-              <Button type="button" variant="outline" data-footer-sound aria-pressed="false" aria-label="Footer sound" className="hidden min-h-9 gap-2 px-3 group-data-[footer-ready]/footer:inline-flex">
+              <Button type="button" variant="outline" data-footer-sound aria-pressed="false" className="hidden min-h-9 gap-2 px-3 group-data-[footer-ready]/footer:inline-flex">
                 <VolumeX size={15} className="group-aria-pressed/control:hidden" aria-hidden="true" />
                 <Volume2 size={15} className="hidden group-aria-pressed/control:block" aria-hidden="true" />
-                <span className="group-aria-pressed/control:hidden"><ActionLabel>Sound off</ActionLabel></span>
-                <span className="hidden group-aria-pressed/control:block"><ActionLabel>Sound on</ActionLabel></span>
+                <ActionLabel>Footer sound</ActionLabel>
               </Button>
             </div>
           </div>

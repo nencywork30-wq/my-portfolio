@@ -7,8 +7,9 @@ export const profile = {
   phoneHref: "tel:+919904762984",
   location: "Kalol, Gandhinagar, Gujarat, India",
   linkedin: "https://www.linkedin.com/in/nency-shah-354377179",
+  github: "https://github.com/nencywork30-wq",
   cv: "/resume/nency-shah-cv.pdf",
-  intro: "I turn Figma designs into fast, responsive and accessible web applications.",
+  intro: "I build React and Next.js interfaces for SaaS products, from the first Figma prototype to production.",
   about: [
     "I started in web design, building wireframes and prototypes in Figma and Adobe XD. That background still shapes how I think about layout, typography and design systems when I write code.",
     "Today I lead UI development at Devine Globe Technologies, where I work on admin dashboards for AI-powered SaaS and build reusable component libraries. My frontend work centers on React, Next.js, TypeScript and Tailwind CSS.",
@@ -17,11 +18,11 @@ export const profile = {
 
 export const navigation = [
   { id: "home", label: "Home" },
-  { id: "projects", label: "Projects" },
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
   { id: "skills", label: "Skills" },
   { id: "contact", label: "Contact" },
+  { id: "projects", label: "Projects" },
 ];
 
 export const metrics = [
@@ -95,27 +96,31 @@ export interface Work {
   description: string;
   stack: string[];
   visual: "dashboard" | "library" | "responsive";
+  outcome: string;
 }
 
 export const work: Work[] = [
   {
     title: "Admin dashboards",
     company: "Devine Globe Technologies",
-    description: "Led the frontend team building admin dashboards for AI-powered SaaS products. The work reduced client data-entry time by 30%.",
+    description: "Led frontend development for AI-powered SaaS dashboards and worked with stakeholders to translate requirements into Figma prototypes and React interfaces.",
+    outcome: "Reduced client data-entry time by 30%.",
     stack: ["React.js", "Mantine"],
     visual: "dashboard",
   },
   {
     title: "Reusable UI library",
     company: "Devine Globe Technologies",
-    description: "Built a shared MUI library used across multiple projects to keep branding consistent and speed up development of new screens.",
+    description: "Built reusable Material UI components for product teams that needed a consistent interface across projects.",
+    outcome: "Teams shared the library across projects to build new screens faster.",
     stack: ["Material UI (MUI)"],
     visual: "library",
   },
   {
     title: "Responsive interfaces",
     company: "Nimblechapps Pvt. Ltd.",
-    description: "Translated Figma designs into 10+ responsive interfaces with reusable components, and integrated RESTful APIs for real-time data visualization.",
+    description: "Turned Figma designs into reusable React components and connected client-facing charts to REST APIs for real-time data.",
+    outcome: "Delivered 10+ responsive interfaces and tested across mobile, tablet, and desktop.",
     stack: ["React.js", "Tailwind CSS", "Figma", "REST APIs"],
     visual: "responsive",
   },

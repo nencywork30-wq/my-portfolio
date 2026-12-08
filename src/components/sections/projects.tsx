@@ -1,9 +1,13 @@
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/common/container";
 import { SectionHeading } from "@/components/common/section-heading";
 import { SkillBadge } from "@/components/common/skill-badge";
 import { Text } from "@/components/ui/text";
-import { work, type Work } from "@/data/portfolio";
+import { profile, work, type Work } from "@/data/portfolio";
 import { cn } from "@/lib/cn";
+import { Button } from "@/components/ui/button";
+import portfolioPreview from "../../../public/images/portfolio-preview.webp";
 
 interface ProjectCardProps { item: Work; reverse: boolean }
 
@@ -63,15 +67,45 @@ function ProjectVisual({ visual }: Pick<Work, "visual">) {
 
 function ProjectCard({ item, reverse }: ProjectCardProps) {
   return (
-    <article data-project-scene className={cn("group grid min-w-0 gap-5 border-t border-border py-6 sm:py-8 lg:items-center lg:gap-12 lg:py-10 xl:gap-20", reverse ? "lg:grid-cols-[.78fr_1.22fr] lg:[&>[data-project-visual]]:order-2" : "lg:grid-cols-[1.22fr_.78fr]")}>
-      <ProjectVisual visual={item.visual} />
+    <article data-project-scene className={cn("group grid min-w-0 gap-5 border-t border-border py-6 sm:py-8 lg:items-center lg:gap-12 lg:py-10 xl:gap-20", reverse ? "lg:grid-cols-[.78fr_1.22fr] lg:[&>figure]:order-2" : "lg:grid-cols-[1.22fr_.78fr]")}>
+      <figure className="min-w-0">
+        <ProjectVisual visual={item.visual} />
+        <figcaption className="mt-2 text-xs text-muted-foreground">Illustration</figcaption>
+      </figure>
       <div data-project-copy className="min-w-0 lg:py-5">
         <Text as="p" className="mb-2 text-sm font-semibold tracking-wider text-primary uppercase">{item.company}</Text>
-        <Text as="h3" data-viewport-text="chars" className="text-[clamp(1.7rem,4vw,4.2rem)] leading-[1.02] font-semibold tracking-[-.068em]">{item.title}</Text>
-        <Text as="p" data-viewport-text="lines" className="mt-3 mb-5 max-w-[54ch] leading-7 text-muted-foreground">{item.description}</Text>
+        <Text as="h3" className="text-[clamp(1.7rem,4vw,4.2rem)] leading-[1.02] font-semibold tracking-[-.068em]">{item.title}</Text>
+        <Text as="p" className="mt-3 max-w-[54ch] leading-7 text-muted-foreground">{item.description}</Text>
+        <Text as="p" className="mt-3 mb-5 max-w-[54ch] border-l border-primary/60 pl-3 text-sm leading-6 text-foreground">{item.outcome}</Text>
         <ul aria-label="Technology stack" className="mt-auto flex flex-wrap gap-2">
           {item.stack.map((technology) => <SkillBadge key={technology}>{technology}</SkillBadge>)}
         </ul>
+      </div>
+    </article>
+  );
+}
+
+function PortfolioCaseStudy() {
+  return (
+    <article className="grid gap-6 rounded-lg border border-border bg-card p-4 sm:p-6 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-9 xl:p-8">
+      <Image
+        src={portfolioPreview}
+        alt="Desktop preview of Nency Shah’s portfolio with its copper backdrop, portrait and oversized name"
+        sizes="(min-width: 1536px) 760px, (min-width: 1024px) 52vw, 92vw"
+        className="h-auto w-full rounded-md border border-border"
+      />
+      <div>
+        <Text as="p" className="text-xs font-semibold tracking-wider text-primary uppercase">Personal project</Text>
+        <Text as="h3" className="mt-2 text-[clamp(1.8rem,4vw,3.75rem)] leading-none font-semibold tracking-[-.065em]">Nency Shah Portfolio</Text>
+        <Text as="p" className="mt-4 max-w-[55ch] leading-7 text-muted-foreground">A portfolio that gives recruiters quick access to work, experience, and the CV while demonstrating interactive frontend development.</Text>
+        <Text as="p" className="mt-3 max-w-[55ch] leading-7 text-muted-foreground">The portrait and scroll animations adapt to input and motion preferences. On touch devices the page uses native scrolling, and the portrait has a keyboard control.</Text>
+        <ul aria-label="Technology stack" className="mt-5 flex flex-wrap gap-2">
+          {["Next.js", "TypeScript", "Tailwind CSS", "GSAP", "Lenis"].map((technology) => <SkillBadge key={technology}>{technology}</SkillBadge>)}
+        </ul>
+        <div className="mt-5 flex flex-wrap gap-3">
+          <Button asChild variant="outline"><a href="#home">Explore the live site <ArrowUpRight size={15} aria-hidden="true" /></a></Button>
+          <Button asChild variant="quiet"><a href={profile.github} target="_blank" rel="noreferrer">GitHub profile <ArrowUpRight size={15} aria-hidden="true" /></a></Button>
+        </div>
       </div>
     </article>
   );
@@ -81,8 +115,21 @@ export function Projects() {
   return (
     <section id="projects" tabIndex={-1} aria-labelledby="projects-title" className="overflow-clip bg-background py-16 sm:py-24 lg:py-28">
       <Container>
-        <SectionHeading label="Projects & contributions" title="Selected work." id="projects-title" />
-        <div data-section-body className="mt-4 border-b border-border sm:mt-7">
+        <SectionHeading label="Portfolio" title="Selected work." id="projects-title" />
+        <div className="mt-5 sm:mt-8">
+          <PortfolioCaseStudy />
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+export function ProfessionalContributions() {
+  return (
+    <section aria-labelledby="contributions-title" className="overflow-clip bg-background py-16 sm:py-24 lg:py-28">
+      <Container>
+        <h2 id="contributions-title" className="mb-4 text-2xl font-semibold tracking-tight sm:text-3xl">Professional contributions</h2>
+        <div data-section-body className="border-b border-border">
           {work.map((item, index) => <ProjectCard key={item.title} item={item} reverse={index % 2 === 1} />)}
         </div>
       </Container>

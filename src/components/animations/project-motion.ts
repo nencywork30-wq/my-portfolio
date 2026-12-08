@@ -19,7 +19,7 @@ export function createProjectScenes(root: HTMLElement) {
       .from(grid, { xPercent: -14, yPercent: 13, duration: 1 }, 0)
       .from(track, { scaleX: 0, duration: 1 }, 0)
       .from(art, { yPercent: 19, scale: 0.88, opacity: 0.28, duration: 0.8 }, 0)
-      .from(copy, { y: 20, opacity: 0.5, duration: 0.7 }, 0.3);
+      .from(copy, { y: 20, duration: 0.7 }, 0.3);
     if (layers.length) {
       timeline.from(layers, {
         xPercent: (index) => index % 2 === 0 ? -23 : 23,

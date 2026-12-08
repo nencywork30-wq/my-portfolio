@@ -20,7 +20,8 @@ export function About() {
             {metrics.map(({ value, label }) => (
               <li key={label} data-metric className="relative isolate grid min-h-23 grid-cols-[.6fr_1fr] items-center gap-4 overflow-hidden border-b border-border px-3 py-4 last:border-b-0 md:px-6">
                 <Asterisk aria-hidden="true" data-metric-shape size={106} strokeWidth={0.5} className="absolute -z-10 -top-3 -right-6 text-primary/22" />
-                <Text aria-label={value} data-count={value} className="text-[clamp(2.6rem,6vw,5rem)] leading-none font-semibold tracking-[-.085em] text-primary tabular-nums">
+                <Text data-count={value} className="text-[clamp(2.6rem,6vw,5rem)] leading-none font-semibold tracking-[-.085em] text-primary tabular-nums">
+                  <span className="sr-only">{value}</span>
                   <span aria-hidden="true" data-count-value>{value}</span>
                 </Text>
                 <Text className="max-w-[18ch] text-sm font-medium leading-snug text-muted-foreground sm:text-base">{label}</Text>

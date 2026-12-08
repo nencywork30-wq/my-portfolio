@@ -2,7 +2,7 @@ import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { createPortraitMotion } from "./portrait-motion";
 
-export function createHeroIntro(root: HTMLElement) {
+export function createHeroIntro(root: HTMLElement, autoplay: boolean) {
   const hero = root.querySelector<HTMLElement>("#home");
   const name = hero?.querySelector("[data-hero-name]");
   const stage = hero?.querySelector("[data-portrait-stage]");
@@ -11,6 +11,8 @@ export function createHeroIntro(root: HTMLElement) {
   if (!hero || !name || !stage || !frame || !replay) return;
   const portrait = createPortraitMotion(hero, frame);
   if (!portrait) return;
+  const shutters = frame.querySelectorAll("[data-hero-shutter]");
+  gsap.set(shutters, { scaleY: 0 });
 
   let context: gsap.Context | undefined;
   let split: SplitText | undefined;
@@ -26,7 +28,6 @@ export function createHeroIntro(root: HTMLElement) {
       const nameSplit = SplitText.create(name, { type: "words,chars", tag: "span" });
       split = nameSplit;
       const items = hero.querySelectorAll("[data-hero-item]");
-      const shutters = frame.querySelectorAll("[data-hero-shutter]");
       const baseline = hero.querySelector("[data-hero-line]");
       gsap.timeline({ defaults: { ease: "power4.out" } })
         .from(stage, { opacity: 0.4, duration: 0.6 }, 0)
@@ -44,7 +45,7 @@ export function createHeroIntro(root: HTMLElement) {
 
   hero.dataset.motionReady = "";
   replay.addEventListener("click", play);
-  play();
+  if (autoplay) play();
 
   return () => {
     replay.removeEventListener("click", play);

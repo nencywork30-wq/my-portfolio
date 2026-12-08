@@ -9,7 +9,6 @@ import { createHeroIntro } from "@/components/animations/hero-motion";
 import { createProjectScenes } from "@/components/animations/project-motion";
 import { createSectionEntrances } from "@/components/animations/section-motion";
 import { createExperienceScene } from "@/components/animations/experience-motion";
-import { createFooterStrings } from "@/components/animations/footer-strings";
 
 interface SmoothScrollProviderProps { children: ReactNode }
 
@@ -30,10 +29,36 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     }
 
     media.add("(prefers-reduced-motion: no-preference)", () => {
-      const stopIntro = createHeroIntro(element);
+      const stopIntro = createHeroIntro(element, window.matchMedia("(hover: hover) and (pointer: fine)").matches);
+      const footer = element.querySelector("[data-footer-panel]");
+      let active = true;
+      let footerContext: gsap.Context | undefined;
+      let stopFooter: (() => void) | undefined;
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        void import("@/components/animations/footer-strings")
+          .then(({ createFooterStrings }) => {
+            if (!active) return;
+            footerContext = gsap.context(() => {
+              stopFooter = createFooterStrings(element);
+            }, element);
+          })
+          .catch(() => { /* The static footer stays usable if the animation fails to load. */ });
+      }, { rootMargin: "480px" });
+      if (footer) observer.observe(footer);
+      return () => {
+        active = false;
+        observer.disconnect();
+        stopIntro?.();
+        stopFooter?.();
+        footerContext?.revert();
+      };
+    });
+
+    media.add("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
       const stopEntrances = createSectionEntrances(element);
       const stopExperience = createExperienceScene(element);
-      const stopFooter = createFooterStrings(element);
       element.querySelectorAll("[data-reveal]").forEach((item) => {
         gsap.from(item, {
           y: 23, opacity: 0, duration: 0.72, ease: "power3.out",
@@ -71,7 +96,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
         gsap.timeline({ scrollTrigger: { trigger: card, start: "top 96%", end: "center 66%", scrub: 0.3 } })
           .fromTo(card.querySelector("[data-skill-sweep]"), { scaleX: 0, opacity: 0.78 }, { scaleX: 1, opacity: 0, duration: 1, ease: "power2.out" }, 0)
           .from(card.querySelector("[data-skill-icon]"), { rotation: -72, opacity: 0.25, duration: 0.65, ease: "power3.out" }, 0.08)
-          .from(badges ?? [], { y: 12, opacity: 0.24, duration: 0.45, stagger: 0.041, ease: "power3.out" }, 0.13);
+          .from(badges ?? [], { y: 12, duration: 0.45, stagger: 0.041, ease: "power3.out" }, 0.13);
       });
       createProjectScenes(element);
 
@@ -88,10 +113,8 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       }
 
       return () => {
-        stopIntro?.();
         stopEntrances();
         stopExperience?.();
-        stopFooter?.();
         element.querySelectorAll<HTMLElement>("[data-count]").forEach((counter) => {
           const span = counter.querySelector("[data-count-value]");
           if (span) span.textContent = counter.dataset.count ?? "";

@@ -39,7 +39,7 @@ export function Hero() {
       <Container className="pt-4 pb-5 sm:pt-6 sm:pb-7">
         <div data-portrait-stage className="@container relative isolate flex flex-col overflow-hidden rounded-[.75rem] border border-border bg-muted lg:min-h-[min(46rem,calc(100svh-7rem))] lg:rounded-2xl">
           <div data-hero-backdrop className="absolute -inset-[9%] -z-20">
-            <Image src="/images/copper-studio.webp" alt="" fill sizes="100vw" className="object-cover object-[65%_50%]" />
+            <Image src="/images/copper-studio.webp" alt="" fill sizes="100vw" loading="eager" fetchPriority="high" className="object-cover object-[65%_50%]" />
           </div>
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-r from-background/95 via-background/52 to-transparent" />
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[41%] bg-linear-to-t from-background/95 via-background/55 to-transparent lg:h-[48%]" />
@@ -113,7 +113,7 @@ export function Hero() {
               <RotateCcw size={15} aria-hidden="true" /><ActionLabel>Replay intro</ActionLabel>
             </Button>
             <Button asChild variant="quiet" className="min-h-10 text-primary">
-              <a href="#projects"><ActionLabel>Selected work</ActionLabel><ArrowDownRight size={17} aria-hidden="true" /></a>
+              <a href="#contact"><ActionLabel>Contact me</ActionLabel><ArrowDownRight size={17} aria-hidden="true" /></a>
             </Button>
           </div>
         </div>

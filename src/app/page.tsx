@@ -5,7 +5,7 @@ import { About } from "@/components/sections/about";
 import { Contact } from "@/components/sections/contact";
 import { ExperienceSection } from "@/components/sections/experience";
 import { Hero } from "@/components/sections/hero";
-import { Projects } from "@/components/sections/projects";
+import { ProfessionalContributions, } from "@/components/sections/projects";
 import { Skills } from "@/components/sections/skills";
 import { Text } from "@/components/ui/text";
 import { profile } from "@/data/portfolio";
@@ -19,7 +19,7 @@ export default function Home() {
     name: profile.name,
     jobTitle: profile.role,
     url: getSiteUrl()?.href,
-    sameAs: [profile.linkedin],
+    sameAs: [profile.linkedin, profile.github],
     address: { "@type": "PostalAddress", addressLocality: "Kalol", addressRegion: "Gujarat", addressCountry: "IN" },
   };
 
@@ -30,11 +30,12 @@ export default function Home() {
       <Header />
       <main id="main" tabIndex={-1}>
         <Hero />
-        <Projects />
+        <ProfessionalContributions />
         <About />
         <ExperienceSection />
         <Skills />
         <Contact />
+        {/* <Projects /> */}
       </main>
       <Footer />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
