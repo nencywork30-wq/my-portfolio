@@ -6,7 +6,7 @@ const planeOffsets = [
   { x: 12, y: 4, z: 48, pitch: -5, yaw: 22, roll: 11 },
 ];
 
-export function createPortraitMotion(hero: HTMLElement, frame: Element) {
+export function createPortraitMotion(hero: HTMLElement, frame: Element, desktop: boolean) {
   const pivot = frame.querySelector("[data-portrait-pivot]");
   const hold = frame.querySelector<HTMLButtonElement>("[data-hold-portrait]");
   const toggle = hero.querySelector<HTMLButtonElement>("[data-inspect-portrait]");
@@ -27,9 +27,9 @@ export function createPortraitMotion(hero: HTMLElement, frame: Element) {
       rotationY: (index) => planeOffsets[index].yaw,
       rotationZ: (index) => planeOffsets[index].roll,
       force3D: true,
-      duration: 0.66,
+      duration: desktop ? 0.66 : 0.86,
       stagger: { each: 0.045, from: "center" },
-      ease: "power3.out",
+      ease: desktop ? "power3.out" : "sine.out",
     }, 0.13)
     .to(frame.querySelectorAll("[data-plane-edge]"), { opacity: 0.85, duration: 0.32, ease: "power2.out" }, 0.19);
 
@@ -44,7 +44,7 @@ export function createPortraitMotion(hero: HTMLElement, frame: Element) {
     const holding = pointer !== undefined || key !== undefined;
     hold.toggleAttribute("data-holding", holding);
     if (holding || expanded) depth.timeScale(1).play();
-    else depth.timeScale(1.45).reverse();
+    else depth.timeScale(desktop ? 1.45 : 1.15).reverse();
   };
 
   const pointerDown = (event: PointerEvent) => {

@@ -18,11 +18,11 @@ export const profile = {
 
 export const navigation = [
   { id: "home", label: "Home" },
+  { id: "projects", label: "Projects" },
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
   { id: "skills", label: "Skills" },
   { id: "contact", label: "Contact" },
-  { id: "projects", label: "Projects" },
 ];
 
 export const metrics = [
@@ -86,6 +86,7 @@ export const skills = [
   { key: "code", title: "Frontend", items: ["JavaScript (ES6+)", "TypeScript", "HTML5", "CSS3", "React.js", "Next.js", "Vue.js"] },
   { key: "layers", title: "UI libraries & styling", items: ["Tailwind CSS", "shadcn/ui", "Material UI (MUI)", "Mantine", "Bootstrap"] },
   { key: "design", title: "Design", items: ["Figma", "Adobe XD", "Adobe Photoshop", "Adobe Illustrator", "Wireframing", "Prototyping", "Design systems"] },
+  { key: "motion", title: "Motion & interaction", items: ["GSAP", "ScrollTrigger", "SplitText", "Lenis", "CSS 3D transforms", "Reduced-motion support"] },
   { key: "practice", title: "Engineering practices", items: ["Responsive design", "Figma-to-code", "RESTful API integration", "Web accessibility (WCAG)", "Cross-browser testing", "Performance optimization", "Lazy loading", "Code splitting"] },
   { key: "tools", title: "Development tools", items: ["Git", "GitHub", "Chrome DevTools", "Agile/Scrum"] },
 ] as const;

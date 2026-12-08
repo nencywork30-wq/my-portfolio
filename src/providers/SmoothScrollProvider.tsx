@@ -10,6 +10,78 @@ import { createProjectScenes } from "@/components/animations/project-motion";
 import { createSectionEntrances } from "@/components/animations/section-motion";
 import { createExperienceScene } from "@/components/animations/experience-motion";
 
+const desktopMotion = "(min-width: 1024px) and (hover: hover) and (pointer: fine)";
+const motionPreferences = { motion: "(prefers-reduced-motion: no-preference)", desktop: desktopMotion };
+
+function createScrollScenes(element: HTMLElement, desktop: boolean) {
+  const revealEase = desktop ? "power3.out" : "sine.out";
+  const stopEntrances = createSectionEntrances(element, desktop);
+  const stopExperience = createExperienceScene(element, desktop);
+  element.querySelectorAll("[data-reveal]").forEach((item) => {
+    gsap.from(item, {
+      y: desktop ? 23 : 9, opacity: desktop ? 0 : 1, duration: desktop ? 0.72 : 0.9, ease: revealEase,
+      scrollTrigger: { trigger: item, start: "top 96%", once: true },
+    });
+  });
+
+  element.querySelectorAll("[data-metric]").forEach((metric, index) => {
+    gsap.from(metric, {
+      y: desktop ? 28 : 10, scale: desktop ? 0.96 : 0.99, opacity: desktop ? 0 : 1,
+      duration: desktop ? 0.65 : 0.9, delay: index * 0.08, ease: revealEase,
+      scrollTrigger: { trigger: metric, start: "top 94%", once: true },
+    });
+    gsap.fromTo(metric.querySelector("[data-metric-shape]"), { x: 14, rotation: -48 }, {
+      x: -18, rotation: 42, ease: "none",
+      scrollTrigger: { trigger: metric, start: "top bottom", end: "bottom 25%", scrub: desktop ? 0.65 : 0.85 },
+    });
+  });
+
+  element.querySelectorAll<HTMLElement>("[data-count]").forEach((counter) => {
+    const span = counter.querySelector("[data-count-value]");
+    const value = counter.dataset.count ?? "";
+    const total = Number.parseInt(value, 10);
+    if (!span || !Number.isFinite(total)) return;
+    const state = { current: 0 };
+    const suffix = value.slice(String(total).length);
+    gsap.to(state, {
+      current: total, duration: desktop ? 0.85 : 1.1, ease: revealEase,
+      onUpdate: () => { span.textContent = `${Math.round(state.current)}${suffix}`; },
+      scrollTrigger: { trigger: counter, start: "top 92%", once: true },
+    });
+  });
+
+  element.querySelectorAll("[data-skill-card]").forEach((card) => {
+    const badges = card.querySelector("[data-skill-list]")?.children;
+    gsap.timeline({ scrollTrigger: { trigger: card, start: "top 96%", end: desktop ? "center 66%" : "center 52%", scrub: desktop ? 0.3 : 0.68 } })
+      .fromTo(card.querySelector("[data-skill-sweep]"), { scaleX: 0, opacity: desktop ? 0.78 : 0.5 }, { scaleX: 1, opacity: 0, duration: 1, ease: desktop ? "power2.out" : "sine.inOut" }, 0)
+      .from(card.querySelector("[data-skill-icon]"), { rotation: desktop ? -72 : -24, opacity: desktop ? 0.25 : 0.65, duration: 0.65, ease: revealEase }, 0.08)
+      .from(badges ?? [], { y: desktop ? 12 : 7, duration: 0.45, stagger: 0.041, ease: revealEase }, 0.13);
+  });
+  createProjectScenes(element, desktop);
+
+  const contact = element.matches("#contact") ? element : element.querySelector("#contact");
+  if (contact) {
+    gsap.from(contact.querySelector("[data-contact-card]"), {
+      y: desktop ? 48 : 12, rotation: desktop ? 3 : 0, scale: desktop ? 0.96 : 1, opacity: desktop ? 0 : 1,
+      duration: desktop ? 0.85 : 1, ease: desktop ? "power4.out" : revealEase,
+      scrollTrigger: { trigger: contact.querySelector("[data-contact-card]"), start: "top 92%", once: true },
+    });
+    gsap.fromTo(contact.querySelector("[data-contact-orbit]"), { yPercent: 20, xPercent: 10 }, {
+      yPercent: -12, xPercent: -10, ease: "none",
+      scrollTrigger: { trigger: contact, start: "top bottom", end: "bottom bottom", scrub: 0.75 },
+    });
+  }
+
+  return () => {
+    stopEntrances();
+    stopExperience?.();
+    element.querySelectorAll<HTMLElement>("[data-count]").forEach((counter) => {
+      const span = counter.querySelector("[data-count-value]");
+      if (span) span.textContent = counter.dataset.count ?? "";
+    });
+  };
+}
+
 interface SmoothScrollProviderProps { children: ReactNode }
 
 export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
@@ -28,8 +100,11 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       });
     }
 
+    media.add(motionPreferences, ({ conditions }) => {
+      if (conditions?.motion) return createHeroIntro(element, conditions.desktop);
+    });
+
     media.add("(prefers-reduced-motion: no-preference)", () => {
-      const stopIntro = createHeroIntro(element, window.matchMedia("(hover: hover) and (pointer: fine)").matches);
       const footer = element.querySelector("[data-footer-panel]");
       let active = true;
       let footerContext: gsap.Context | undefined;
@@ -50,79 +125,41 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       return () => {
         active = false;
         observer.disconnect();
-        stopIntro?.();
         stopFooter?.();
         footerContext?.revert();
       };
     });
 
-    media.add("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
-      const stopEntrances = createSectionEntrances(element);
-      const stopExperience = createExperienceScene(element);
-      element.querySelectorAll("[data-reveal]").forEach((item) => {
-        gsap.from(item, {
-          y: 23, opacity: 0, duration: 0.72, ease: "power3.out",
-          scrollTrigger: { trigger: item, start: "top 96%", once: true },
-        });
-      });
+    media.add(motionPreferences, (context) => {
+      if (!context.conditions?.motion) return;
+      if (context.conditions.desktop) return createScrollScenes(element, true);
 
-      element.querySelectorAll("[data-metric]").forEach((metric, index) => {
-        gsap.from(metric, {
-          y: 28, scale: 0.96, opacity: 0, duration: 0.65, delay: index * 0.08, ease: "power3.out",
-          scrollTrigger: { trigger: metric, start: "top 94%", once: true },
-        });
-        gsap.fromTo(metric.querySelector("[data-metric-shape]"), { x: 14, rotation: -48 }, {
-          x: -18, rotation: 42, ease: "none",
-          scrollTrigger: { trigger: metric, start: "top bottom", end: "bottom 25%", scrub: 0.65 },
-        });
-      });
-
-      element.querySelectorAll<HTMLElement>("[data-count]").forEach((counter) => {
-        const span = counter.querySelector("[data-count-value]");
-        const value = counter.dataset.count ?? "";
-        const total = Number.parseInt(value, 10);
-        if (!span || !Number.isFinite(total)) return;
-        const state = { current: 0 };
-        const suffix = value.slice(String(total).length);
-        gsap.to(state, {
-          current: total, duration: 0.85, ease: "power3.out",
-          onUpdate: () => { span.textContent = `${Math.round(state.current)}${suffix}`; },
-          scrollTrigger: { trigger: counter, start: "top 92%", once: true },
-        });
-      });
-
-      element.querySelectorAll("[data-skill-card]").forEach((card) => {
-        const badges = card.querySelector("[data-skill-list]")?.children;
-        gsap.timeline({ scrollTrigger: { trigger: card, start: "top 96%", end: "center 66%", scrub: 0.3 } })
-          .fromTo(card.querySelector("[data-skill-sweep]"), { scaleX: 0, opacity: 0.78 }, { scaleX: 1, opacity: 0, duration: 1, ease: "power2.out" }, 0)
-          .from(card.querySelector("[data-skill-icon]"), { rotation: -72, opacity: 0.25, duration: 0.65, ease: "power3.out" }, 0.08)
-          .from(badges ?? [], { y: 12, duration: 0.45, stagger: 0.041, ease: "power3.out" }, 0.13);
-      });
-      createProjectScenes(element);
-
-      const contact = element.querySelector("#contact");
-      if (contact) {
-        gsap.from(contact.querySelector("[data-contact-card]"), {
-          y: 48, rotation: 3, scale: 0.96, opacity: 0, duration: 0.85, ease: "power4.out",
-          scrollTrigger: { trigger: contact.querySelector("[data-contact-card]"), start: "top 92%", once: true },
-        });
-        gsap.fromTo(contact.querySelector("[data-contact-orbit]"), { yPercent: 20, xPercent: 10 }, {
-          yPercent: -12, xPercent: -10, ease: "none",
-          scrollTrigger: { trigger: contact, start: "top bottom", end: "bottom bottom", scrub: 0.75 },
-        });
-      }
+      const cleanups: (() => void)[] = [];
+      let active = true;
+      const observer = new IntersectionObserver((entries) => {
+        if (!active) return;
+        for (const entry of entries) {
+          if (!entry.isIntersecting || !(entry.target instanceof HTMLElement)) continue;
+          const section = entry.target;
+          observer.unobserve(section);
+          let dispose: (() => void) | undefined;
+          const scene = gsap.context(() => { dispose = createScrollScenes(section, false); }, section);
+          cleanups.push(() => {
+            dispose?.();
+            scene.revert();
+          });
+        }
+      }, { rootMargin: "360px 0px" });
+      element.querySelectorAll("main > section:not(#home)").forEach(section => observer.observe(section));
 
       return () => {
-        stopEntrances();
-        stopExperience?.();
-        element.querySelectorAll<HTMLElement>("[data-count]").forEach((counter) => {
-          const span = counter.querySelector("[data-count-value]");
-          if (span) span.textContent = counter.dataset.count ?? "";
-        });
+        active = false;
+        observer.disconnect();
+        cleanups.forEach(dispose => dispose());
       };
     });
 
-    media.add("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
+    media.add(`${desktopMotion} and (prefers-reduced-motion: no-preference)`, () => {
       const lenis = new Lenis({ autoRaf: false, anchors: false });
       const tick = (time: number) => lenis.raf(time * 1000);
       lenis.on("scroll", ScrollTrigger.update);

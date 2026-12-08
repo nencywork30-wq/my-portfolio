@@ -113,7 +113,7 @@ function PortfolioCaseStudy() {
 
 export function Projects() {
   return (
-    <section id="projects" tabIndex={-1} aria-labelledby="projects-title" className="overflow-clip bg-background py-16 sm:py-24 lg:py-28">
+    <section id="selected-work" tabIndex={-1} aria-labelledby="projects-title" className="overflow-clip bg-background py-16 sm:py-24 lg:py-28">
       <Container>
         <SectionHeading label="Portfolio" title="Selected work." id="projects-title" />
         <div className="mt-5 sm:mt-8">
@@ -126,7 +126,7 @@ export function Projects() {
 
 export function ProfessionalContributions() {
   return (
-    <section aria-labelledby="contributions-title" className="overflow-clip bg-background py-16 sm:py-24 lg:py-28">
+    <section id="projects" tabIndex={-1} aria-labelledby="contributions-title" className="overflow-clip bg-background py-16 sm:py-24 lg:py-28">
       <Container>
         <h2 id="contributions-title" className="mb-4 text-2xl font-semibold tracking-tight sm:text-3xl">Professional contributions</h2>
         <div data-section-body className="border-b border-border">

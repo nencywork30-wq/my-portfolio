@@ -2,8 +2,8 @@ import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { createExperienceRibbon } from "./experience-ribbon";
 
-export function createExperienceScene(root: HTMLElement) {
-  const section = root.querySelector<HTMLElement>("#experience");
+export function createExperienceScene(root: HTMLElement, desktop: boolean) {
+  const section = root.id === "experience" ? root : root.querySelector<HTMLElement>("#experience");
   const journey = section?.querySelector("[data-experience-journey]");
   const heading = journey?.querySelector<HTMLElement>("#experience-title");
   const canvas = journey?.querySelector<HTMLCanvasElement>("[data-experience-ribbon]");
@@ -19,7 +19,14 @@ export function createExperienceScene(root: HTMLElement) {
   const sequenceDuration = wipeStart + stripeDuration + stripeDelay * (stripes.length - 1);
   const media = gsap.matchMedia(section);
 
-  media.add("(min-height: 520px)", () => {
+  media.add({ fullStage: "(min-width: 1024px) and (min-height: 520px)", any: "all" }, (context) => {
+    if (!desktop || !context.conditions?.fullStage) {
+      gsap.from(heading, {
+        y: 10, duration: 0.88, ease: "sine.out",
+        scrollTrigger: { trigger: heading, start: "top 92%", once: true },
+      });
+      return;
+    }
     section.setAttribute("data-experience-motion", "");
     // Give the longer wipe its own scroll distance while preserving the earlier pacing.
     gsap.set(journey, { minHeight: "415svh" });
@@ -90,7 +97,7 @@ export function createExperienceScene(root: HTMLElement) {
 
   section.querySelectorAll("[data-experience-role]").forEach((role) => {
     gsap.from(role.querySelectorAll("[data-role-heading], [data-role-details]"), {
-      y: 11, opacity: 0.8, duration: 0.64, stagger: 0.07, ease: "sine.out",
+      y: desktop ? 11 : 8, opacity: desktop ? 0.8 : 1, duration: desktop ? 0.64 : 0.88, stagger: 0.07, ease: "sine.out",
       scrollTrigger: { trigger: role, start: "top 90%", once: true },
     });
   });

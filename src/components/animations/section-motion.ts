@@ -58,8 +58,9 @@ function revealInViewport(target: HTMLElement, units: TextUnits, anchor = target
   };
 }
 
-export function createSectionEntrances(root: HTMLElement) {
+export function createSectionEntrances(root: HTMLElement, desktop: boolean) {
   const dispose: (() => void)[] = [];
+  const revealEase = desktop ? "power3.out" : "sine.out";
 
   for (const intro of root.querySelectorAll<HTMLElement>("[data-section-intro]")) {
     const title = intro.querySelector<HTMLElement>("[data-section-title]");
@@ -67,25 +68,39 @@ export function createSectionEntrances(root: HTMLElement) {
     const line = intro.querySelector("[data-heading-line]");
     if (!title || !label || !line) continue;
 
-    dispose.push(revealInViewport(title, "chars", intro));
+    if (desktop) {
+      dispose.push(revealInViewport(title, "chars", intro));
+    } else {
+      gsap.from(title, {
+        yPercent: 10, duration: 0.82, ease: revealEase,
+        scrollTrigger: { trigger: intro, start: "top 90%", once: true },
+      });
+    }
     gsap.timeline({
-      defaults: { ease: "power3.out" },
+      defaults: { ease: revealEase },
       scrollTrigger: { trigger: intro, start: "top 91%", once: true },
     })
-      .from(label, { y: 10, opacity: 0, duration: 0.45 }, 0)
-      .from(line, { scaleX: 0, duration: 0.65 }, 0);
+      .from(label, { y: desktop ? 10 : 6, opacity: desktop ? 0 : 1, duration: desktop ? 0.45 : 0.68 }, 0)
+      .from(line, { scaleX: 0, duration: desktop ? 0.65 : 0.88 }, 0);
   }
 
   for (const text of root.querySelectorAll<HTMLElement>("[data-viewport-text]")) {
     const mode = text.dataset.viewportText;
     if (mode === "chars" || mode === "words" || mode === "lines") {
-      dispose.push(revealInViewport(text, mode));
+      if (desktop) {
+        dispose.push(revealInViewport(text, mode));
+      } else {
+        gsap.from(text, {
+          y: 6, duration: 0.78, ease: revealEase,
+          scrollTrigger: { trigger: text, start: "top 93%", once: true },
+        });
+      }
     }
   }
 
   root.querySelectorAll("[data-section-body]").forEach((body) => {
     gsap.from(body, {
-      opacity: 0.78, y: 12, duration: 0.67, ease: "power3.out",
+      opacity: desktop ? 0.78 : 1, y: desktop ? 12 : 8, duration: desktop ? 0.67 : 0.92, ease: revealEase,
       scrollTrigger: { trigger: body, start: "top 94%", once: true },
     });
   });

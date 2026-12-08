@@ -1,10 +1,10 @@
-import { Braces, Layers3, PanelsTopLeft, PencilRuler, Terminal } from "lucide-react";
+import { Braces, Film, Layers3, PanelsTopLeft, PencilRuler, Terminal } from "lucide-react";
 import { Container } from "@/components/common/container";
 import { SectionHeading } from "@/components/common/section-heading";
 import { Text } from "@/components/ui/text";
 import { skills } from "@/data/portfolio";
 
-const icons = { code: Braces, layers: Layers3, design: PencilRuler, practice: PanelsTopLeft, tools: Terminal };
+const icons = { code: Braces, layers: Layers3, design: PencilRuler, motion: Film, practice: PanelsTopLeft, tools: Terminal };
 
 export function Skills() {
   return (
