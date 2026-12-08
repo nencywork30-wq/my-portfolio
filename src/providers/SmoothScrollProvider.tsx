@@ -8,6 +8,7 @@ import Lenis from "lenis";
 import { createHeroIntro } from "@/components/animations/hero-motion";
 import { createProjectScenes } from "@/components/animations/project-motion";
 import { createSectionEntrances } from "@/components/animations/section-motion";
+import { createExperienceScene } from "@/components/animations/experience-motion";
 import { createFooterStrings } from "@/components/animations/footer-strings";
 
 interface SmoothScrollProviderProps { children: ReactNode }
@@ -31,38 +32,12 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const stopIntro = createHeroIntro(element);
       const stopEntrances = createSectionEntrances(element);
+      const stopExperience = createExperienceScene(element);
       const stopFooter = createFooterStrings(element);
       element.querySelectorAll("[data-reveal]").forEach((item) => {
         gsap.from(item, {
           y: 23, opacity: 0, duration: 0.72, ease: "power3.out",
           scrollTrigger: { trigger: item, start: "top 96%", once: true },
-        });
-      });
-
-      const rail = element.querySelector<HTMLElement>("[data-timeline]");
-      const fill = rail?.querySelector("[data-timeline-fill]");
-      const ball = rail?.querySelector("[data-timeline-ball]");
-      if (rail && fill && ball) {
-        gsap.set(ball, { autoAlpha: 1 });
-        gsap.timeline({
-          defaults: { duration: 1, ease: "none" },
-          scrollTrigger: { trigger: rail, start: "top 60%", end: "bottom 60%", scrub: true, invalidateOnRefresh: true },
-        })
-          .from(fill, { scaleY: 0 }, 0)
-          .to(ball, { y: () => rail.clientHeight }, 0);
-      }
-
-      const jobs = gsap.utils.toArray<HTMLElement>("[data-job]", element);
-      jobs.forEach((job) => {
-        gsap.from(job.querySelector("[data-job-card]"), {
-          x: 22, opacity: 0, duration: 0.62, ease: "power3.out",
-          scrollTrigger: { trigger: job, start: "top 93%", once: true },
-        });
-        ScrollTrigger.create({
-          trigger: job,
-          start: "top 62%",
-          end: "bottom 62%",
-          onToggle: ({ isActive }) => job.toggleAttribute("data-current", isActive),
         });
       });
 
@@ -115,8 +90,8 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       return () => {
         stopIntro?.();
         stopEntrances();
+        stopExperience?.();
         stopFooter?.();
-        jobs.forEach((job) => job.removeAttribute("data-current"));
         element.querySelectorAll<HTMLElement>("[data-count]").forEach((counter) => {
           const span = counter.querySelector("[data-count-value]");
           if (span) span.textContent = counter.dataset.count ?? "";

@@ -1,28 +1,28 @@
-import { MapPin } from "lucide-react";
+import { ArrowDownRight, MapPin } from "lucide-react";
 import { Container } from "@/components/common/container";
-import { SectionHeading } from "@/components/common/section-heading";
 import { SkillBadge } from "@/components/common/skill-badge";
 import { Text } from "@/components/ui/text";
 import { experience, type Experience } from "@/data/portfolio";
 
-interface ExperienceCardProps { item: Experience }
+function ExperienceRole({ item, index }: { item: Experience; index: number }) {
+  const id = "experience-role-" + (index + 1);
 
-function ExperienceCard({ item }: ExperienceCardProps) {
   return (
-    <li data-job className="group relative pl-5 sm:pl-8 lg:pl-10">
-      <span aria-hidden="true" className="absolute top-10 left-0 z-10 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-primary bg-background transition-colors group-data-[current]:bg-primary" />
-      <article data-job-card className="grid gap-5 border-y border-transparent border-b-border px-2 py-6 transition-[border-color,background-color,translate] duration-300 hover:border-y-primary/40 hover:bg-muted group-data-[current]:border-b-primary/50 sm:px-5 sm:py-7 lg:grid-cols-[.5fr_1fr] lg:gap-10 lg:p-8 motion-safe:hover:translate-x-1">
-        <div>
-          <Text as="p" className="text-base font-semibold tracking-tight text-primary sm:text-lg">{item.dates}</Text>
-          <Text as="p" className="mt-1.5 flex items-center gap-1.5 text-base text-muted-foreground"><MapPin size={15} aria-hidden="true" />{item.location}</Text>
-        </div>
-        <div>
-          <Text as="h3" data-viewport-text="words" className="text-2xl font-semibold tracking-[-.05em] sm:text-3xl lg:text-4xl">{item.role}</Text>
-          <Text as="p" className="mt-2 font-medium text-muted-foreground">{item.company}</Text>
-          <ul className="mt-5 list-outside list-disc space-y-2.5 pl-5 text-muted-foreground marker:text-primary/75">
-            {item.points.map((point) => <Text as="li" key={point} className="pl-0.5 leading-7">{point}</Text>)}
+    <li id={id} tabIndex={-1} data-experience-role className="border-t border-border last:border-b">
+      <article aria-labelledby={id + "-title"} className="grid gap-6 py-7 sm:grid-cols-[minmax(0,.8fr)_minmax(0,1fr)] sm:gap-9 sm:py-10 lg:gap-16 lg:py-12">
+        <header data-role-heading className="min-w-0">
+          <Text as="p" className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm font-medium text-primary sm:text-base">
+            <span>{item.dates}</span>
+            <span className="inline-flex items-center gap-1.5 font-normal text-muted-foreground"><MapPin size={14} aria-hidden="true" />{item.location}</span>
+          </Text>
+          <Text as="h3" id={id + "-title"} className="text-[clamp(1.75rem,4.1vw,4.1rem)] leading-[.98] font-medium tracking-[-.069em] text-balance">{item.role}</Text>
+          <Text as="p" className="mt-2.5 text-base text-primary sm:text-lg">{item.company}</Text>
+        </header>
+        <div data-role-details className="min-w-0 border-t border-border/65 pt-4 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-8 lg:pl-12">
+          <ul className="list-disc space-y-2.5 pl-4 text-sm leading-relaxed text-muted-foreground marker:text-primary sm:text-base">
+            {item.points.map((point) => <Text as="li" key={point} className="pl-0.5">{point}</Text>)}
           </ul>
-          <ul aria-label="Technologies used" className="mt-6 flex flex-wrap gap-2">
+          <ul aria-label="Technologies used" className="mt-5 flex flex-wrap gap-2">
             {item.tools.map((tool) => <SkillBadge key={tool}>{tool}</SkillBadge>)}
           </ul>
         </div>
@@ -33,16 +33,47 @@ function ExperienceCard({ item }: ExperienceCardProps) {
 
 export function ExperienceSection() {
   return (
-    <section id="experience" tabIndex={-1} aria-labelledby="experience-title" className="overflow-clip bg-background py-16 text-foreground sm:py-24 lg:py-28">
-      <Container>
-        <SectionHeading label="Experience" title="Work history." id="experience-title" />
-        <div data-section-body className="relative mt-8 ml-1.5 max-w-[74rem] sm:mt-12 lg:ml-auto">
-          <div aria-hidden="true" data-timeline className="pointer-events-none absolute top-10 bottom-8 left-0 w-px -translate-x-1/2 bg-border">
-            <div data-timeline-fill className="absolute inset-0 origin-top bg-primary" />
-            <div data-timeline-ball className="absolute top-0 left-1/2 z-20 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-background bg-primary opacity-0 shadow-[0_0_15px_var(--accent),0_0_0_3px_var(--accent)]" />
+    <section id="experience" tabIndex={-1} aria-labelledby="experience-title" className="bg-background py-14 text-foreground sm:py-20">
+      <div data-experience-journey>
+        <div data-experience-stage className="experience-stage">
+          <Text as="p" className="experience-label flex items-center gap-2 font-mono text-xs tracking-[.18em] text-primary uppercase sm:text-sm">
+            <span aria-hidden="true" className="h-px w-5 bg-primary" />Experience
+          </Text>
+          <canvas data-experience-ribbon className="experience-ribbon" aria-hidden="true" />
+          <Text as="h2" id="experience-title" className="experience-title whitespace-nowrap text-[clamp(2.35rem,12vw,12rem)] leading-[.92] font-medium tracking-[-.089em]">
+            Work history<span className="text-primary">.</span>
+          </Text>
+          <div className="experience-cues">
+            {experience.map((item, index) => (
+              <a href={"#experience-role-" + (index + 1)} key={item.company} data-experience-cue className="experience-cue group">
+                <span data-experience-edge aria-hidden="true" className="experience-cue-edge" />
+                <span className="min-w-0">
+                  <span className="block text-[.68rem] font-medium text-primary sm:text-xs">{item.dates}</span>
+                  <span className="mt-1.5 block text-[clamp(.95rem,2.15vw,1.85rem)] leading-[1.04] font-medium tracking-[-.045em] text-foreground">{item.role}</span>
+                  <span className="mt-1 block text-xs leading-snug text-muted-foreground sm:text-sm">{item.company}</span>
+                </span>
+                <ArrowDownRight size={16} aria-hidden="true" className="shrink-0 text-primary motion-safe:transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+              </a>
+            ))}
           </div>
-          <ol className="grid gap-3 sm:gap-5">{experience.map((item) => <ExperienceCard key={item.company} item={item} />)}</ol>
+          <div aria-hidden="true" className="experience-wipe">
+            {Array.from({ length: 6 }, (_, index) => <span key={index} data-experience-stripe />)}
+          </div>
+          <div className="experience-stage-footer">
+            <div aria-hidden="true" className="experience-meter relative h-px w-20 bg-border sm:w-32">
+              <div data-experience-progress className="absolute inset-0 origin-left bg-primary [transform:scaleX(0)]" />
+              <div data-experience-marker className="absolute left-0 top-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary shadow-[0_0_12px_var(--primary)]" />
+            </div>
+            <a href="#experience-roles" className="inline-flex items-center gap-2 rounded-sm text-sm text-muted-foreground hover:text-primary">
+              View work history <ArrowDownRight size={16} aria-hidden="true" />
+            </a>
+          </div>
         </div>
+      </div>
+      <Container id="experience-roles" tabIndex={-1} className="max-w-[104rem] pt-7 sm:pt-12">
+        <ol aria-label="Work history roles">
+          {experience.map((item, index) => <ExperienceRole key={item.company} item={item} index={index} />)}
+        </ol>
       </Container>
     </section>
   );

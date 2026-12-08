@@ -53,9 +53,9 @@ export function createFooterFog(canvas: HTMLCanvasElement, readLevel: () => numb
   if (!context) return;
 
   const wisps = [
-    { texture: mistTexture([218, 140, 102], 17), x: 0.17, y: 0.64, size: 0.81, rotation: -0.32 },
-    { texture: mistTexture([182, 132, 117], 39), x: 0.47, y: 0.46, size: 0.76, rotation: 0.25 },
-    { texture: mistTexture([246, 198, 166], 91), x: 0.76, y: 0.66, size: 0.66, rotation: -0.18 },
+    { texture: mistTexture([218, 163, 137], 17), x: 0.19, size: 0.66, rotation: -0.32 },
+    { texture: mistTexture([188, 155, 146], 39), x: 0.49, size: 0.72, rotation: 0.25 },
+    { texture: mistTexture([233, 191, 165], 91), x: 0.78, size: 0.62, rotation: -0.18 },
   ];
   let visible = false;
   let lastFrame = 0;
@@ -81,18 +81,19 @@ export function createFooterFog(canvas: HTMLCanvasElement, readLevel: () => numb
     const { width, height } = canvas;
     context.clearRect(0, 0, width, height);
 
-    wisps.forEach(({ texture, x, y, size, rotation }, index) => {
-      const wave = elapsed * (0.28 - index * 0.04) + index * 2;
-      const drift = Math.sin(wave) * 0.14;
-      const lift = Math.cos(wave * 0.83) * 0.17 - impulse * 0.17;
-      const breadth = width * size * (1 + 0.18 * impulse + 0.22 * audio);
-      const depth = height * (1.86 + audio * 0.24);
-      const position = x + drift + (impact - 0.5) * impulse * 0.22;
+    wisps.forEach(({ texture, x, size, rotation }, index) => {
+      const progress = (elapsed / (11 + index * 2) + (index + 0.5) / wisps.length) % 1;
+      const wave = progress * Math.PI;
+      const drift = Math.sin(wave * 1.6 + index) * 0.09;
+      const lift = progress * 0.42 + impulse * 0.09;
+      const breadth = width * size * (0.8 + progress * 0.35 + impulse * 0.14);
+      const depth = height * (1.05 + audio * 0.18);
+      const position = x + drift + (impact - 0.5) * impulse * 0.16;
 
       context.save();
-      context.globalAlpha = Math.min(1, 0.65 + impulse * 0.3 + audio * 0.4);
-      context.translate(width * position, height * (y + lift));
-      context.rotate(rotation + Math.sin(wave) * 0.12);
+      context.globalAlpha = Math.sin(wave) * Math.min(1, 0.75 + impulse * 0.18 + audio * 0.24);
+      context.translate(width * position, height * (1.03 - lift));
+      context.rotate(rotation + Math.sin(wave) * 0.1);
       context.drawImage(texture, -breadth / 2, -depth / 2, breadth, depth);
       context.restore();
     });
