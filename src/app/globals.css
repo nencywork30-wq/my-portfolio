@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --background: #101011;
+  --foreground: #fbf4ee;
+  --primary: #f0aa83;
+  --primary-foreground: #29160f;
+  --secondary: #2c211e;
+  --secondary-foreground: #f5d9c9;
+  --muted: #191719;
+  --muted-foreground: #bfb4b2;
+  --accent: #cb7951;
+  --border: #403633;
+  --card: #1e1a1b;
+  --card-foreground: #fbf4ee;
+  --destructive: #ffb1b6;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-destructive: var(--destructive);
+}
+
+@layer base {
+  html { scroll-padding-top: 5.25rem; }
+  a[href], button:not(:disabled) { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+  ::selection { color: var(--primary-foreground); background: var(--primary); }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped:not(.lenis-autoToggle) { overflow: clip; }
+}
