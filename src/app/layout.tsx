@@ -6,15 +6,17 @@ import { getSiteUrl } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const title = `${profile.name} | ${profile.role}`;
-const description = `${profile.name} is a UI and frontend developer building fast, responsive, accessible web applications with React, Next.js, TypeScript and Tailwind CSS.`;
+const title = `${profile.name} | UI & Frontend Developer`;
+const description = `Explore ${profile.name}’s portfolio of React and Next.js work, including SaaS dashboards, reusable UI libraries and responsive web interfaces.`;
 const site = getSiteUrl();
+const googleVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
 
 export const metadata: Metadata = {
   metadataBase: site ?? new URL("http://localhost:3000"),
   title,
   description,
   alternates: site ? { canonical: "/" } : undefined,
+  verification: googleVerification ? { google: googleVerification } : undefined,
   openGraph: {
     type: "website",
     title,

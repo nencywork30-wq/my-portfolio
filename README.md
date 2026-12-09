@@ -26,6 +26,14 @@ npm start
 
 Import the project into a Next.js-compatible host, or run `npm ci`, `npm run build` and `npm start` on a Node.js host. Set `SITE_URL` to your production origin before building so the canonical URL, social previews, sitemap and robots metadata use the correct domain.
 
+On Vercel, the site uses `VERCEL_PROJECT_PRODUCTION_URL` when `SITE_URL` is unset and Vercel exposes its system environment variables. Set `SITE_URL` explicitly if you want Google to use a different production domain.
+
+### Google Search Console
+
+1. Add your live homepage as a URL-prefix property in [Google Search Console](https://search.google.com/search-console/).
+2. To verify with an HTML tag, copy its `content` value into the deployment’s `GOOGLE_SITE_VERIFICATION` environment variable, redeploy, and click **Verify** in Search Console.
+3. After verification, submit `sitemap.xml` under **Sitemaps** and use **URL Inspection** to request indexing for the live homepage.
+
 ## Content and contact
 
 Portfolio content is in `src/data/portfolio.ts`, and the downloadable CV is in `public/resume/`. Selected Work features a screenshot of the portfolio itself and illustrations for contributions documented in the CV.

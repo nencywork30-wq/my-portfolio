@@ -13,14 +13,21 @@ import { SmoothScrollProvider } from "@/providers/SmoothScrollProvider";
 import { getSiteUrl } from "@/lib/site";
 
 export default function Home() {
-  const person = {
+  const site = getSiteUrl();
+  const profilePage = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: profile.name,
-    jobTitle: profile.role,
-    url: getSiteUrl()?.href,
-    sameAs: [profile.linkedin, profile.github],
-    address: { "@type": "PostalAddress", addressLocality: "Kalol", addressRegion: "Gujarat", addressCountry: "IN" },
+    "@type": "ProfilePage",
+    url: site?.href,
+    mainEntity: {
+      "@type": "Person",
+      name: profile.name,
+      jobTitle: profile.role,
+      description: profile.intro,
+      url: site?.href,
+      image: site ? new URL("/images/nency-shah.jpg", site).href : undefined,
+      sameAs: [profile.linkedin, profile.github],
+      address: { "@type": "PostalAddress", addressLocality: "Kalol", addressRegion: "Gujarat", addressCountry: "IN" },
+    },
   };
 
   return (
@@ -38,7 +45,7 @@ export default function Home() {
         {/* <Projects /> */}
       </main>
       <Footer />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePage).replace(/</g, "\\u003c") }} />
     </SmoothScrollProvider>
   );
 }
